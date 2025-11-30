@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Science Explorer - PWA</title>
+    <meta name="description" content="Interactive science book exploring different branches of science">
+    <meta name="theme-color" content="#4a69bd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Science Explorer">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Install Prompt -->
+        <div class="install-prompt" id="installPrompt" style="display: none;">
+            <div class="install-content">
+                <span>📚 Install Science Explorer</span>
+                <button class="install-btn" onclick="installApp()">Install</button>
+                <button class="install-close" onclick="closeInstallPrompt()">×</button>
+            </div>
+        </div>
+
+        <h1 class="title">Science Explorer</h1>
+        
+        <div class="book">
+            <!-- Cover -->
+            <div class="page cover front active" id="cover-front">
+                <div class="page-content">
+                    <div class="cover-glow"></div>
+                    <h2 class="cover-title">Science Explorer</h2>
+                    <div class="cover-image">
+                        <div class="floating-icon">🔬</div>
+                        <div class="floating-icon">🧪</div>
+                        <div class="floating-icon">🧬</div>
+                    </div>
+                    <p class="cover-subtitle">Journey Through Scientific Branches</p>
+                    <button class="start-btn pulse" onclick="flipToPage(1)">
+                        <span>Open Book</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page 1 (Contents) -->
+            <div class="page" id="page1">
+                <div class="page-content">
+                    <h3 class="page-title">Table of Contents</h3>
+                    <ul class="contents-list">
+                        <li class="content-item" onclick="flipToPage(2)">
+                            <span class="topic">Physics</span>
+                            <span class="page-number">2-3</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(4)">
+                            <span class="topic">Chemistry</span>
+                            <span class="page-number">4-5</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(6)">
+                            <span class="topic">Biology</span>
+                            <span class="page-number">6-7</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(8)">
+                            <span class="topic">Astronomy</span>
+                            <span class="page-number">8-9</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(10)">
+                            <span class="topic">Geology</span>
+                            <span class="page-number">10-11</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(12)">
+                            <span class="topic">Environmental Science</span>
+                            <span class="page-number">12-13</span>
+                            <div class="hover-glow"></div>
+                        </li>
+                    </ul>
+                    <div class="page-footer">Page 1</div>
+                </div>
+            </div>
+
+            <!-- Physics Pages -->
+            <div class="page" id="page2">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Physics</h3>
+                        <div class="science-icon animate-float">⚛️</div>
+                    </div>
+                    <p class="page-text">The study of matter, energy, and their interactions that govern our universe.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">⚡</span> Classical Mechanics</li>
+                            <li class="concept-item"><span class="bullet">🔥</span> Thermodynamics</li>
+                            <li class="concept-item"><span class="bullet">🧲</span> Electromagnetism</li>
+                            <li class="concept-item"><span class="bullet">🔮</span> Quantum Physics</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 2</div>
+                </div>
+            </div>
+
+            <div class="page" id="page3">
+                <div class="page-content">
+                    <h3 class="page-title">Physics Insights</h3>
+                    <div class="animated-diagram">
+                        <div class="atom">
+                            <div class="nucleus"></div>
+                            <div class="electron"></div>
+                            <div class="electron"></div>
+                            <div class="electron"></div>
+                        </div>
+                    </div>
+                    <p class="page-text">Physics helps us understand the fundamental laws from subatomic particles to cosmic phenomena.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>🌟 Did you know?</strong> The theory of relativity revolutionized our understanding of time and space!
+                    </div>
+                    <div class="page-footer">Page 3</div>
+                </div>
+            </div>
+
+            <!-- Chemistry Pages -->
+            <div class="page" id="page4">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Chemistry</h3>
+                        <div class="science-icon animate-bounce">🧪</div>
+                    </div>
+                    <p class="page-text">The science of matter, its properties, and transformations through chemical reactions.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Main Branches:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🌿</span> Organic Chemistry</li>
+                            <li class="concept-item"><span class="bullet">⚗️</span> Inorganic Chemistry</li>
+                            <li class="concept-item"><span class="bullet">📊</span> Physical Chemistry</li>
+                            <li class="concept-item"><span class="bullet">🔍</span> Analytical Chemistry</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 4</div>
+                </div>
+            </div>
+
+            <div class="page" id="page5">
+                <div class="page-content">
+                    <h3 class="page-title">Chemistry in Action</h3>
+                    <div class="reaction-animation">
+                        <div class="molecule">H₂O</div>
+                        <div class="plus">+</div>
+                        <div class="molecule">CO₂</div>
+                        <div class="arrow">→</div>
+                        <div class="molecule">H₂CO₃</div>
+                    </div>
+                    <p class="page-text">Chemistry explains how substances interact, combine, and transform in our daily lives.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>💎 Did you know?</strong> Diamonds and graphite are both made of carbon atoms, just arranged differently!
+                    </div>
+                    <div class="page-footer">Page 5</div>
+                </div>
+            </div>
+
+            <!-- Biology Pages -->
+            <div class="page" id="page6">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Biology</h3>
+                        <div class="science-icon animate-float">🧬</div>
+                    </div>
+                    <p class="page-text">The study of life and living organisms, from microscopic cells to complex ecosystems.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Major Fields:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🔬</span> Molecular Biology</li>
+                            <li class="concept-item"><span class="bullet">🧬</span> Genetics</li>
+                            <li class="concept-item"><span class="bullet">🌿</span> Ecology</li>
+                            <li class="concept-item"><span class="bullet">🔍</span> Microbiology</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 6</div>
+                </div>
+            </div>
+
+            <div class="page" id="page7">
+                <div class="page-content">
+                    <h3 class="page-title">Biology Insights</h3>
+                    <div class="dna-animation">
+                        <div class="dna-strand">
+                            <div class="base-pair"></div>
+                            <div class="base-pair"></div>
+                            <div class="base-pair"></div>
+                            <div class="base-pair"></div>
+                        </div>
+                    </div>
+                    <p class="page-text">Biology reveals the incredible diversity and complexity of life on Earth.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>🧠 Did you know?</strong> The human brain contains about 86 billion neurons!
+                    </div>
+                    <div class="page-footer">Page 7</div>
+                </div>
+            </div>
+
+            <!-- Astronomy Pages -->
+            <div class="page" id="page8">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Astronomy</h3>
+                        <div class="science-icon animate-float">🔭</div>
+                    </div>
+                    <p class="page-text">The study of celestial objects, space, and the physical universe as a whole.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Areas of Study:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🪐</span> Planetary Science</li>
+                            <li class="concept-item"><span class="bullet">⭐</span> Stellar Astronomy</li>
+                            <li class="concept-item"><span class="bullet">🌌</span> Galactic Astronomy</li>
+                            <li class="concept-item"><span class="bullet">🌀</span> Cosmology</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 8</div>
+                </div>
+            </div>
+
+            <div class="page" id="page9">
+                <div class="page-content">
+                    <h3 class="page-title">Cosmic Wonders</h3>
+                    <div class="solar-system">
+                        <div class="sun">☀️</div>
+                        <div class="planet">🪐</div>
+                        <div class="planet">🌍</div>
+                        <div class="planet">🪐</div>
+                    </div>
+                    <p class="page-text">Astronomy helps us understand our place in the vast cosmos and the origins of the universe.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>🌠 Did you know?</strong> There are more stars in the universe than grains of sand on all Earth's beaches!
+                    </div>
+                    <div class="page-footer">Page 9</div>
+                </div>
+            </div>
+
+            <!-- Geology Pages -->
+            <div class="page" id="page10">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Geology</h3>
+                        <div class="science-icon animate-bounce">🌋</div>
+                    </div>
+                    <p class="page-text">The study of the Earth, its materials, processes, and history spanning billions of years.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Subdisciplines:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">💎</span> Mineralogy</li>
+                            <li class="concept-item"><span class="bullet">🪨</span> Petrology</li>
+                            <li class="concept-item"><span class="bullet">🏔️</span> Structural Geology</li>
+                            <li class="concept-item"><span class="bullet">🦴</span> Paleontology</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 10</div>
+                </div>
+            </div>
+
+            <div class="page" id="page11">
+                <div class="page-content">
+                    <h3 class="page-title">Earth's Story</h3>
+                    <div class="rock-layers">
+                        <div class="layer"></div>
+                        <div class="layer"></div>
+                        <div class="layer"></div>
+                        <div class="fossil">🦖</div>
+                    </div>
+                    <p class="page-text">Geology reveals the dynamic history of our planet through rocks, fossils, and landforms.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>⏳ Did you know?</strong> The Earth is approximately 4.54 billion years old!
+                    </div>
+                    <div class="page-footer">Page 11</div>
+                </div>
+            </div>
+
+            <!-- Environmental Science Pages -->
+            <div class="page" id="page12">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Environmental Science</h3>
+                        <div class="science-icon animate-float">🌍</div>
+                    </div>
+                    <p class="page-text">The interdisciplinary study of environmental systems and solutions to environmental problems.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Focus Areas:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🌳</span> Conservation Biology</li>
+                            <li class="concept-item"><span class="bullet">🌡️</span> Climate Science</li>
+                            <li class="concept-item"><span class="bullet">💧</span> Environmental Chemistry</li>
+                            <li class="concept-item"><span class="bullet">♻️</span> Sustainability</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 12</div>
+                </div>
+            </div>
+
+            <div class="page" id="page13">
+                <div class="page-content">
+                    <h3 class="page-title">Our Planet's Future</h3>
+                    <div class="eco-animation">
+                        <div class="tree">🌳</div>
+                        <div class="water">💧</div>
+                        <div class="recycle">♻️</div>
+                    </div>
+                    <p class="page-text">Environmental science helps us understand and protect the delicate balance of Earth's ecosystems.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>🌱 Did you know?</strong> A single tree can absorb up to 48 pounds of carbon dioxide per year!
+                    </div>
+                    <div class="page-footer">Page 13</div>
+                </div>
+            </div>
+
+            <!-- Back Cover -->
+            <div class="page cover back" id="cover-back">
+                <div class="page-content">
+                    <div class="cover-glow"></div>
+                    <h2 class="cover-title">The Adventure Continues</h2>
+                    <div class="closing-image">
+                        <div class="rotating-globe">🌍</div>
+                    </div>
+                    <p class="cover-subtitle">Keep exploring the wonders of science!</p>
+                    <button class="start-btn pulse" onclick="flipToPage(0)">
+                        <span>Read Again</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn prev-btn" onclick="previousPage()">
+                <span>← Previous</span>
+                <div class="btn-hover-effect"></div>
+            </button>
+            <div class="page-indicator">
+                <span class="current-page" id="current-page">1</span>
+                <span class="total-pages">/ 14</span>
+            </div>
+            <button class="control-btn next-btn" onclick="nextPage()">
+                <span>Next →</span>
+                <div class="btn-hover-effect"></div>
+            </button>
+        </div>
+
+        <div class="flip-hint">
+            <span class="hint-text">💡 Use arrow keys or swipe to navigate • PWA Ready!</span>
+        </div>
+
+        <!-- PWA Status -->
+        <div class="pwa-status" id="pwaStatus">
+            <span id="statusText">📱 App Ready</span>
+        </div>
+    </div>
+
+    <!-- Streak Modal -->
+    <div class="streak-modal" id="streakModal">
+        <div class="streak-content">
+            <button class="close-streak" onclick="closeStreakModal()">×</button>
+            <h3>🔥 Learning Streak</h3>
+            <div class="streak-info">
+                <div class="current-streak">
+                    <span class="streak-count" id="streakCount">0</span>
+                    <span class="streak-label">Day Streak</span>
+                </div>
+                <div class="streak-message" id="streakMessage">Start your science journey!</div>
+            </div>
+            <div class="streak-calendar" id="streakCalendar">
+                <!-- Calendar will be generated by JavaScript -->
+            </div>
+            <div class="streak-actions">
+                <button class="streak-btn" onclick="enableNotifications()">🔔 Enable Reminders</button>
+                <button class="streak-btn" onclick="closeStreakModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Streak Button -->
+    <button class="streak-floating-btn" onclick="openStreakModal()">
+        🔥 <span id="floatingStreakCount">0</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
